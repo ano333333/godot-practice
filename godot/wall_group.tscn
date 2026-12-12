@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://wall.tscn" id="1_wall"]
+
+[node name="WallGroup" type="Node2D"]
+
+[node name="Wall1" parent="." instance=ExtResource("1_wall")]
+position = Vector2(-320, -192)
+
+[node name="Wall2" parent="." instance=ExtResource("1_wall")]
+position = Vector2(-256, -192)
+
+[node name="Wall3" parent="." instance=ExtResource("1_wall")]
+position = Vector2(-192, -192)
+
+[node name="Wall4" parent="." instance=ExtResource("1_wall")]
+position = Vector2(256, 128)
+
+[node name="Wall5" parent="." instance=ExtResource("1_wall")]
+position = Vector2(256, 192)
+
+[node name="Wall6" parent="." instance=ExtResource("1_wall")]
+position = Vector2(256, 256)
+
+[node name="Wall7" parent="." instance=ExtResource("1_wall")]
+position = Vector2(320, 256)
+
+[node name="Wall8" parent="." instance=ExtResource("1_wall")]
+position = Vector2(-384, 256)
+
+[node name="Wall9" parent="." instance=ExtResource("1_wall")]
+position = Vector2(0, -384)
+
+[node name="Wall10" parent="." instance=ExtResource("1_wall")]
+position = Vector2(64, -384)
