@@ -2,10 +2,10 @@ extends Node2D
 
 @onready var player: CharacterBody2D = $Player
 @onready var info: Label = $UI/Info
+@onready var spawner: Node2D = $EnemySpawner
 
 
 func _ready() -> void:
-	print_tree_pretty()
 	info.text = create_info_text(player.hp, player.max_hp)
 
 
