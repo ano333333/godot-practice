@@ -2,9 +2,11 @@ extends CharacterBody2D
 
 @export var speed: float = 300.0
 @export var max_hp: float = 100.0
+@export var invincible_time: float = 0.5
 
 @onready var body: Polygon2D = $Body
 @onready var hurtbox: Area2D = $Hurtbox
+@onready var invincible_timer: Timer = $InvincibleTimer
 
 var hp: float
 
@@ -27,6 +29,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _check_enemy_contact() -> void:
+	if not invincible_timer.is_stopped() or hp <= 0.0:
+		return
 	for area in hurtbox.get_overlapping_areas():
 		var enemy := area.get_parent() as Enemy
 		if enemy:
@@ -36,7 +40,13 @@ func _check_enemy_contact() -> void:
 
 func take_damage(amount: float) -> void:
 	hp = max(hp - amount, 0.0)
+	invincible_timer.start()
 	modulate = Color(1, 0.4, 0.4)
 	if hp <= 0.0:
-		print("dead")
+		modulate = Color(1, 0.0, 0.0)
 		set_physics_process(false)
+
+
+func _on_invincible_timer_timeout() -> void:
+	if hp > 0.0:
+		modulate = Color.WHITE

@@ -30,3 +30,8 @@ shape = SubResource("CircleShape2D_hurtbox")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
+
+[node name="InvincibleTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
