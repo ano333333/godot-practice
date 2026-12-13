@@ -20,4 +20,3 @@ func _on_spawn_timer_timeout() -> void:
 	enemy.global_position = target.global_position + Vector2.from_angle(angle) * spawn_radius
 	enemy.target = target
 	add_child(enemy)
-	print_tree_pretty()

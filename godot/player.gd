@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var max_hp: float = 100.0
 
 @onready var body: Polygon2D = $Body
+@onready var hurtbox: Area2D = $Hurtbox
 
 var hp: float
 
@@ -21,3 +22,21 @@ func _physics_process(_delta: float) -> void:
 		body.rotation = direction.angle()
 
 	move_and_slide()
+
+	_check_enemy_contact()
+
+
+func _check_enemy_contact() -> void:
+	for area in hurtbox.get_overlapping_areas():
+		var enemy := area.get_parent() as Enemy
+		if enemy:
+			take_damage(enemy.contact_damage)
+			break
+
+
+func take_damage(amount: float) -> void:
+	hp = max(hp - amount, 0.0)
+	modulate = Color(1, 0.4, 0.4)
+	if hp <= 0.0:
+		print("dead")
+		set_physics_process(false)
