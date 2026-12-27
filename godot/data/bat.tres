@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_calss="EnemyData" format=1]
+
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Bat"
+max_hp = 10.0
+speed = 150.0
+contact_damage = 5.0
+exp_value = 2
+color = Color(0.75, 0.45, 0.95, 1)
+size = 0.75
