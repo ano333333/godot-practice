@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://player.gd" id="1_player"]
+[ext_resource type="Script" path="res://weapon.gd" id="2_weapon"]
+[ext_resource type="Resource" path="res://data/magic_bolt.tres" id="3_bolt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 16.0
@@ -35,3 +37,9 @@ position_smoothing_enabled = true
 one_shot = true
 
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
+
+[node name="Weapon" type="Node2D" parent="."]
+script = ExtResource("2_weapon")
+data = ExtResource("3_bolt")
+
+[node name="CooldownTimer" type="Timer" parent="Weapon"]
